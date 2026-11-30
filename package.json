@@ -33,14 +33,14 @@
     "deepmerge": "^4.3.1",
     "json5": "^2.2.3",
     "reduce-configs": "^1.1.2",
-    "ts-checker-rspack-plugin": "^1.8.0"
+    "ts-checker-rspack-plugin": "^1.9.0"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.2",
+    "@rsbuild/core": "^2.3.6",
     "@rstackjs/test-utils": "^1.0.0",
     "@rstest/playwright": "^0.12.6",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "fs-extra": "^11.4.1",
     "playwright": "^1.65.1",
