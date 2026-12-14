@@ -229,15 +229,6 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  test/typescript-v7:
-    devDependencies:
-      '@rsbuild/plugin-type-check':
-        specifier: workspace:*
-        version: link:../..
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
-
 packages:
 
   '@emnapi/core@2.0.0-beta.3':
