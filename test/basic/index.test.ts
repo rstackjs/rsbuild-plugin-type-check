@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { readdir, rm } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
@@ -11,7 +12,10 @@ import { rstest } from 'rstack/test';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-test('should throw error when exist type errors', async () => {
+test('should report type errors with the TypeScript 6 JavaScript checker', async () => {
+  const require = createRequire(import.meta.url);
+  expect(require('typescript/package.json').version).toMatch(/^6\./);
+
   const { logs, restore } = proxyConsole();
 
   const rsbuild = await createRsbuild({
