@@ -35,9 +35,6 @@ export const pluginTypeCheck = (
     name: PLUGIN_TYPE_CHECK_NAME,
 
     setup(api) {
-      // `api.logger` is available since Rsbuild 1.4.0
-      const logger = api.logger ?? console;
-
       const NODE_MODULES_REGEX: RegExp = /[\\/]node_modules[\\/]/;
       const checkedTsconfig = new Map<
         // tsconfig path
@@ -120,7 +117,7 @@ export const pluginTypeCheck = (
           });
 
           if (isProd) {
-            logger.info('Type checker is enabled.');
+            api.logger.info('Type checker is enabled.');
           }
 
           chain
