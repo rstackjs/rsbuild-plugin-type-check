@@ -144,7 +144,7 @@ const defaultOptions = {
 
 #### TypeScript 7+ support
 
-By default, the plugin resolves `typescript` from the Rsbuild project root. It automatically uses the native checker for TypeScript 7+ and the JavaScript checker for TypeScript 5.8 through 6.x.
+By default, the plugin resolves `typescript` from the Rsbuild project root. It automatically uses the native checker for TypeScript 7+ and the JavaScript checker for earlier versions.
 
 To use the native checker, install TypeScript 7 or later.
 
