@@ -169,19 +169,16 @@ test('should not throw error when the file is excluded', async () => {
   await expect(rsbuild.build()).resolves.toBeTruthy();
 });
 
-test('should exclude errors by code with async tsCheckerOptions', async () => {
+test('should not throw error when the file is excluded by code', async () => {
   const rsbuild = await createRsbuild({
     cwd: __dirname,
     rsbuildConfig: {
       plugins: [
         pluginTypeCheck({
-          async tsCheckerOptions(options) {
-            return {
-              ...options,
-              issue: {
-                exclude: [{ code: 'TS2345' }],
-              },
-            };
+          tsCheckerOptions: {
+            issue: {
+              exclude: [{ code: 'TS2345' }],
+            },
           },
         }),
       ],
@@ -198,6 +195,28 @@ test('should not throw error when the type checker is not enabled', async () => 
       plugins: [
         pluginTypeCheck({
           enable: false,
+        }),
+      ],
+    },
+  });
+
+  await expect(rsbuild.build()).resolves.toBeTruthy();
+});
+
+test('should exclude errors by code with async tsCheckerOptions', async () => {
+  const rsbuild = await createRsbuild({
+    cwd: __dirname,
+    rsbuildConfig: {
+      plugins: [
+        pluginTypeCheck({
+          async tsCheckerOptions(options) {
+            return {
+              ...options,
+              issue: {
+                exclude: [{ code: 'TS2345' }],
+              },
+            };
+          },
         }),
       ],
     },
