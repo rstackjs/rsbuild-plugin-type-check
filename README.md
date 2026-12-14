@@ -25,7 +25,9 @@ The behavior of the plugin differs in the development and production builds:
 
 ## Usage
 
-Install:
+This plugin requires Node.js `^20.19.0 || >=22.12.0`, Rsbuild `^2.0.0`, and TypeScript `>=5.8.0`.
+
+If you need to use an older version of Node.js, Rsbuild, or TypeScript, install `@rsbuild/plugin-type-check@1` and see the [1.x README](https://github.com/rstackjs/rsbuild-plugin-type-check/blob/v1.x/README.md).
 
 ```bash
 npm add @rsbuild/plugin-type-check -D
