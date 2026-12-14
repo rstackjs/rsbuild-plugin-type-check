@@ -20,10 +20,6 @@ export type PluginTypeCheckerOptions = {
    * @see https://github.com/rstackjs/ts-checker-rspack-plugin#readme
    */
   tsCheckerOptions?: ConfigChain<TsCheckerOptions>;
-  /**
-   * @deprecated use `tsCheckerOptions` instead.
-   */
-  forkTsCheckerOptions?: ConfigChain<TsCheckerOptions>;
 };
 
 export const PLUGIN_TYPE_CHECK_NAME = 'rsbuild:type-check';
@@ -45,17 +41,8 @@ export const pluginTypeCheck = (
 
       api.modifyBundlerChain(
         async (chain, { isProd, environment, CHAIN_ID }) => {
-          const { enable = true, forkTsCheckerOptions } = options;
-          let { tsCheckerOptions } = options;
+          const { enable = true, tsCheckerOptions } = options;
           const { tsconfigPath } = environment;
-
-          // compatible with the legacy option
-          if (
-            tsCheckerOptions === undefined &&
-            forkTsCheckerOptions !== undefined
-          ) {
-            tsCheckerOptions = forkTsCheckerOptions;
-          }
 
           if (!tsconfigPath || enable === false) {
             return;
