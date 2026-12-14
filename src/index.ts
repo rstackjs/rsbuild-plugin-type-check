@@ -97,7 +97,7 @@ export const pluginTypeCheck = (
             },
           };
 
-          const mergedOptions = reduceConfigs({
+          const mergedOptions = await reduceConfigs({
             initial: defaultOptions,
             config: tsCheckerOptions,
             mergeFn: deepmerge,

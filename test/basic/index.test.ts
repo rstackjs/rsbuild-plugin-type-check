@@ -169,16 +169,19 @@ test('should not throw error when the file is excluded', async () => {
   await expect(rsbuild.build()).resolves.toBeTruthy();
 });
 
-test('should not throw error when the file is excluded by code', async () => {
+test('should exclude errors by code with async tsCheckerOptions', async () => {
   const rsbuild = await createRsbuild({
     cwd: __dirname,
     rsbuildConfig: {
       plugins: [
         pluginTypeCheck({
-          tsCheckerOptions: {
-            issue: {
-              exclude: [{ code: 'TS2345' }],
-            },
+          async tsCheckerOptions(options) {
+            return {
+              ...options,
+              issue: {
+                exclude: [{ code: 'TS2345' }],
+              },
+            };
           },
         }),
       ],

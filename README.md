@@ -179,7 +179,7 @@ pluginTypeCheck({
 
 #### Function Type
 
-When the value of `tsCheckerOptions` is a function, the default configuration will be passed as the first argument. You can directly modify the configuration object or return an object as the final configuration.
+`tsCheckerOptions` accepts synchronous and asynchronous functions. The function receives the default configuration and can modify it in place or return a new configuration. The plugin waits for the function to finish before registering the checker.
 
 ```ts
 pluginTypeCheck({
