@@ -110,7 +110,8 @@ Modify the options of `ts-checker-rspack-plugin`, please refer to [ts-checker-rs
 ```ts
 const defaultOptions = {
   typescript: {
-    // TypeScript 7+ may still write .tsbuildinfo files in incremental builds.
+    // Avoid emitting TypeScript outputs. TypeScript 7+ may still
+    // write .tsbuildinfo files in incremental builds.
     mode: 'readonly',
     // enable build when using project reference
     build: useReference,
