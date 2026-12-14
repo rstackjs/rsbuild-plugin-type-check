@@ -18,8 +18,8 @@ This plugin internally integrates with [ts-checker-rspack-plugin](https://github
 
 The type checking logic of `ts-checker-rspack-plugin` is similar to the native `tsc` command of TypeScript. It automatically reads the configuration options from `tsconfig.json` and can also be modified via the configuration options provided by the Type Check plugin.
 
-- `rsbuild dev` checks types asynchronously by default. Type errors appear in the terminal and the browser error overlay without blocking compilation.
-- `rsbuild build` waits for type checking and fails on type errors.
+- In development mode, the plugin checks types asynchronously by default when watching for changes. Type errors appear in the terminal and the browser error overlay without blocking compilation.
+- Production builds wait for type checking and fail on type errors.
 
 If the checker itself fails, the plugin logs the error in asynchronous watch mode. In one-off builds and synchronous watch mode, the error causes the build to fail.
 
@@ -223,7 +223,7 @@ pluginTypeCheck({
 
 #### Hide type errors in the browser overlay
 
-When `tsCheckerOptions.async` is `true` (the default for `rsbuild dev`), set `devServer` to `false` to hide type errors in the overlay. The plugin still reports them in the terminal.
+When `tsCheckerOptions.async` is `true`, set `devServer` to `false` to hide type errors in the overlay. The plugin still reports them in the terminal.
 
 ```ts
 pluginTypeCheck({
