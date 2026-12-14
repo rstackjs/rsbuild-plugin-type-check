@@ -2,10 +2,7 @@
 import { define } from 'rstack';
 
 define.lib({
-  lib: [
-    { syntax: 'es2021', dts: true },
-    { format: 'cjs', syntax: 'es2021' },
-  ],
+  lib: [{ dts: true }],
 });
 
 define.test({
