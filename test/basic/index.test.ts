@@ -202,3 +202,25 @@ test('should not throw error when the type checker is not enabled', async () => 
 
   await expect(rsbuild.build()).resolves.toBeTruthy();
 });
+
+test('should exclude errors by code with async tsCheckerOptions', async () => {
+  const rsbuild = await createRsbuild({
+    cwd: __dirname,
+    rsbuildConfig: {
+      plugins: [
+        pluginTypeCheck({
+          async tsCheckerOptions(options) {
+            return {
+              ...options,
+              issue: {
+                exclude: [{ code: 'TS2345' }],
+              },
+            };
+          },
+        }),
+      ],
+    },
+  });
+
+  await expect(rsbuild.build()).resolves.toBeTruthy();
+});
