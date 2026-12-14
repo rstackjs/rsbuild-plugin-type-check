@@ -110,12 +110,12 @@ Modify the options of `ts-checker-rspack-plugin`, please refer to [ts-checker-rs
 ```ts
 const defaultOptions = {
   typescript: {
-    // set 'readonly' to avoid emitting tsbuildinfo,
-    // as the generated tsbuildinfo will break ts-checker-rspack-plugin
+    // Avoid emitting TypeScript outputs. TypeScript 7+ may still
+    // write .tsbuildinfo files in incremental builds.
     mode: 'readonly',
     // enable build when using project reference
     build: useReference,
-    // avoid OOM issue
+    // Memory limit in MB for the JavaScript checker (TypeScript < 7.0).
     memoryLimit: 8192,
     // use tsconfig of user project
     configFile: tsconfigPath,
@@ -144,9 +144,9 @@ const defaultOptions = {
 
 #### TypeScript 7+ support
 
-TypeScript 7+ support is powered by `ts-checker-rspack-plugin`'s native checker integration. It runs the native TypeScript checker executable and can reduce type-checking time on large projects.
+By default, the plugin resolves `typescript` from the Rsbuild project root. It automatically uses the native checker for TypeScript 7+ and the JavaScript checker for earlier versions.
 
-Install TypeScript >= 7.0.0 to enable `tsgo` automatically:
+To use the native checker, install TypeScript 7 or later.
 
 ```sh
 # with npm
@@ -159,11 +159,11 @@ yarn add -D typescript@latest
 pnpm add -D typescript@latest
 ```
 
-When `tsgo` is enabled and `typescript.typescriptPath` is set manually, it must point to an absolute TypeScript 7+ `typescript/package.json` path or the legacy `@typescript/native-preview/package.json`.
+If you set `tsCheckerOptions.typescript.typescriptPath` manually for TypeScript 7+, use the absolute path to `typescript/package.json`.
 
-> The `@typescript/native-preview` path is kept only for compatibility. New setups should use TypeScript 7+ from the standard `typescript` package.
+With project references, the default `readonly` mode requires the entire project graph to be up to date. Run `tsc -b` from the project root first, or set `tsCheckerOptions.typescript.mode` to `'write-references'` to let the checker build the projects and write the outputs to disk.
 
-For supported options and limitations, see [ts-checker-rspack-plugin - TypeScript 7+ support](https://github.com/rstackjs/ts-checker-rspack-plugin#typescript-7-support).
+See [TypeScript 7+ support in ts-checker-rspack-plugin](https://github.com/rstackjs/ts-checker-rspack-plugin#typescript-7-support) for supported options and limitations.
 
 #### Object Type
 
