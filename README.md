@@ -264,8 +264,6 @@ npm add vue-tsc -D
 npx vue-tsc --noEmit
 ```
 
-`vue-tsc` 3.4.1 does not support TypeScript 7.
-
 ## License
 
 [MIT](./LICENSE).
