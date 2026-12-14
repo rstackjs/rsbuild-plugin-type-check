@@ -64,8 +64,6 @@ The Type Check plugin by default performs checks based on the `tsconfig.json` fi
 }
 ```
 
-Please note that the fields in `tsconfig.json` will not affect the compilation behavior and output of Rsbuild, but will only affect the results of type checking.
-
 ## Options
 
 ### enable
@@ -104,7 +102,7 @@ pluginTypeCheck({
 
 Modify the options of `ts-checker-rspack-plugin`, please refer to [ts-checker-rspack-plugin - README](https://github.com/rstackjs/ts-checker-rspack-plugin#readme) to learn about available options.
 
-- **Type:** `Object | Function`
+- **Type:** `Object | Function | Array`
 - **Default:**
 
 ```ts
@@ -192,6 +190,10 @@ pluginTypeCheck({
 });
 ```
 
+#### Array Type
+
+You can pass an array of objects and functions. The plugin applies them in order, passing the current configuration to each function and awaiting its result before continuing.
+
 #### exclude Example
 
 The `exclude` option can filter based on the `code`, `message`, or `file` from TS errors.
@@ -235,7 +237,7 @@ pluginTypeCheck({
 
 ## Notes
 
-- If you have enabled `ts-loader` in your project and manually configured `compileOnly: false`, please disable the Type Check plugin to avoid duplicate type checking.
+- If you use `ts-loader` with `transpileOnly: false`, disable the Type Check plugin to avoid duplicate type checking.
 - Some errors will be displayed as warnings in IDEs such as VS Code, but they will still be displayed as errors in the `ts-checker-rspack-plugin` check. For details, please refer to: [Why are some errors reported as warnings?](https://code.visualstudio.com/docs/typescript/typescript-compiling#_why-are-some-errors-reported-as-warnings).
 
 ## Performance Optimization
@@ -255,21 +257,14 @@ For example, properly configuring the `include` and `exclude` scopes in `tsconfi
 
 ## Vue Components
 
-To enable typecheck in `.vue` files, use the custom TypeScript wrapper [`@esctn/vue-tsc-api`](https://www.npmjs.com/package/@esctn/vue-tsc-api). It works on top of [`vue-tsc`](https://www.npmjs.com/package/vue-tsc) — a popular CLI tool for type-checking Vue 3 code.
+To type-check `.vue` files, run [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#overview) separately from Rsbuild.
 
 ```bash
-npm add @esctn/vue-tsc-api -D
+npm add vue-tsc -D
+npx vue-tsc --noEmit
 ```
 
-```js
-pluginTypeCheck({
-  tsCheckerOptions: {
-    typescript: {
-      typescriptPath: '@esctn/vue-tsc-api',
-    },
-  },
-});
-```
+`vue-tsc` 3.4.1 does not support TypeScript 7.
 
 ## License
 
