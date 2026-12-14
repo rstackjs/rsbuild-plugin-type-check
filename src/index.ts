@@ -66,12 +66,11 @@ export const pluginTypeCheck = (
 
           const defaultOptions: TsCheckerOptions = {
             typescript: {
-              // set 'readonly' to avoid emitting tsbuildinfo,
-              // as the generated tsbuildinfo will break ts-checker-rspack-plugin
+              // TypeScript 7+ may still write .tsbuildinfo files in incremental builds.
               mode: 'readonly',
               // enable build when using project reference
               build: useReference,
-              // avoid OOM issue
+              // Memory limit in MB for the JavaScript checker (TypeScript < 7.0).
               memoryLimit: 8192,
               // use tsconfig of user project
               configFile: tsconfigPath,
