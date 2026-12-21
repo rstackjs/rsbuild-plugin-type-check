@@ -287,7 +287,7 @@ Add `contentMappers` at the top level of `tsconfig.json`. Adjust the mapper's `i
 }
 ```
 
-The checker automatically enables `--runExternalCode` when `contentMappers` is configured. Only use mappers you trust. If your build script runs `vue-tsc && rsbuild build`, change it to `rsbuild build`.
+The checker automatically enables `--runExternalCode` when `contentMappers` is configured. If your build script runs `vue-tsc && rsbuild build`, change it to `rsbuild build`.
 
 If you use TypeScript 6 or prefer to check Vue files separately, run [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#overview) outside Rsbuild.
 
