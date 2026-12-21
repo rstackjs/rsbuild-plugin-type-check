@@ -259,7 +259,7 @@ For example, properly configuring the `include` and `exclude` scopes in `tsconfi
 
 With TypeScript 7.1+ and Vue 3.3+, you can check `.vue` files during development and production builds using [`@vue/content-mapper`](https://www.npmjs.com/package/@vue/content-mapper). The mapper is currently in alpha.
 
-If your Vue project uses `vue-tsc` for type checking, remove it before upgrading TypeScript to avoid peer dependency conflicts. Then install the mapper and the Type Check plugin.
+Install the mapper and the Type Check plugin.
 
 ```bash
 npm add -D @rsbuild/plugin-type-check typescript@^7.1.0 @vue/content-mapper@alpha
