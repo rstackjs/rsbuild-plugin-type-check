@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRsbuild } from '@rsbuild/core';
 import { pluginTypeCheck } from '@rsbuild/plugin-type-check';
@@ -11,7 +11,7 @@ test('should fail the build on a Vue template type error', async () => {
   const { logs, restore } = proxyConsole();
   try {
     const rsbuild = await createRsbuild({
-      cwd: import.meta.dirname,
+      cwd: join(import.meta.dirname, 'build'),
       rsbuildConfig: { plugins: [pluginVue(), pluginTypeCheck()] },
     });
 
@@ -30,47 +30,36 @@ test('should show and clear Vue template errors in the dev overlay', async ({
   page,
 }) => {
   using _nodeEnv = rstest.stubEnv('NODE_ENV', 'development');
-  const cwd = await mkdtemp(join(import.meta.dirname, 'dev-'));
+  const cwd = join(import.meta.dirname, 'dev');
+  const app = join(cwd, 'src/App.vue');
+  const original = await readFile(app, 'utf8');
+  const rsbuild = await createRsbuild({
+    cwd,
+    rsbuildConfig: {
+      plugins: [pluginVue(), pluginTypeCheck()],
+      server: { port: await getRandomPort() },
+    },
+  });
+  const { server, urls } = await rsbuild.startDevServer();
   const { restore } = proxyConsole();
   try {
-    await cp(join(import.meta.dirname, 'src'), join(cwd, 'src'), {
-      recursive: true,
-    });
-    await cp(
-      join(import.meta.dirname, 'tsconfig.json'),
-      join(cwd, 'tsconfig.json'),
-    );
-    const app = join(cwd, 'src/App.vue');
-    const invalid = await readFile(app, 'utf8');
-    const valid = invalid.replace('count="wrong"', ':count="42"');
-    await writeFile(app, valid);
+    await page.goto(urls[0]);
+    const counter = page.locator('#root span');
+    await expect(counter).toHaveText('42');
 
-    const rsbuild = await createRsbuild({
-      cwd,
-      rsbuildConfig: {
-        plugins: [pluginVue(), pluginTypeCheck()],
-        server: { port: await getRandomPort() },
-      },
-    });
-    const { server, urls } = await rsbuild.startDevServer();
+    const overlay = page.locator('rsbuild-error-overlay');
     try {
-      await page.goto(urls[0]);
-      const counter = page.locator('#root span');
-      await expect(counter).toHaveText('42');
-
-      await writeFile(app, invalid);
-      const overlay = page.locator('rsbuild-error-overlay');
-      await expect(overlay.locator('.content')).toContainText('TS2322');
-      await expect(overlay.locator('.content')).toContainText('App.vue');
-
-      await writeFile(app, valid);
-      await expect(counter).toHaveText('42');
-      await expect(overlay).toHaveCount(0);
+      await writeFile(app, original.replace(':count="42"', 'count="wrong"'));
+      const content = overlay.locator('.content');
+      await expect(content).toContainText('TS2322');
+      await expect(content).toContainText('App.vue');
     } finally {
-      await server.close();
+      await writeFile(app, original);
     }
+    await expect(counter).toHaveText('42');
+    await expect(overlay).toHaveCount(0);
   } finally {
     restore();
-    await rm(cwd, { recursive: true, force: true });
+    await server.close();
   }
 });
