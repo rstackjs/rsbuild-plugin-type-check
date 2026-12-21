@@ -257,7 +257,39 @@ For example, properly configuring the `include` and `exclude` scopes in `tsconfi
 
 ## Vue Components
 
-To type-check `.vue` files, run [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#overview) separately from Rsbuild.
+With TypeScript 7.1+ and Vue 3.3+, you can check `.vue` files during development and production builds using [`@vue/content-mapper`](https://www.npmjs.com/package/@vue/content-mapper). The mapper is currently in alpha.
+
+Install the mapper and the Type Check plugin.
+
+```bash
+npm add -D @rsbuild/plugin-type-check typescript@^7.1.0 @vue/content-mapper@alpha
+```
+
+Register both plugins in `rsbuild.config.ts`.
+
+```ts
+import { pluginTypeCheck } from '@rsbuild/plugin-type-check';
+import { pluginVue } from '@rsbuild/plugin-vue';
+
+export default {
+  plugins: [pluginVue(), pluginTypeCheck()],
+};
+```
+
+Add `contentMappers` at the top level of `tsconfig.json`. Adjust the mapper's `include` to match your source files so that dependencies can still use their published type declarations.
+
+```json
+{
+  "contentMappers": [
+    { "package": "@vue/content-mapper", "include": ["src/**/*"] }
+  ],
+  "include": ["src"]
+}
+```
+
+The checker automatically enables `--runExternalCode` when `contentMappers` is configured. If your build script runs `vue-tsc && rsbuild build`, change it to `rsbuild build`.
+
+If you use TypeScript 6 or prefer to check Vue files separately, run [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#overview) outside Rsbuild.
 
 ```bash
 npm add vue-tsc -D
